@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>GameXperience</title>
+  <meta name="description" content="GameXperience - Tienda gamer con periféricos, accesorios y componentes de alto rendimiento."/>
+  <style>
+    :root {
+      --negro: #000000;
+      --gris-oscuro: #2D2D2D;
+      --gris-medio: #5A5A5A;
+      --azul-electrico: #00BFFF;
+      --verde-neon: #00FF88;
+      --cyan: #00FFFF;
+      --blanco: #FFFFFF;
+      --naranja: #FF8C00;
+      --rojo: #FF3D00;
+      --plateado: #C0C0C0;
+      --cromado: #B0B0B0;
+      --acero: #4B4B4B;
+
+      --bg: var(--negro);
+      --panel: var(--gris-oscuro);
+      --card: #1A1A1A;
+      --text: var(--blanco);
+      --accent: var(--azul-electrico);
+      --ok: var(--verde-neon);
+      --warn: var(--rojo);
+      --border: var(--acero);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Orbitron", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--gris-oscuro), var(--acero));
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: var(--verde-neon);
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px var(--verde-neon);
+    }
+
+    header p {
+      color: var(--cyan);
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    .filtros {
+      margin-top: 12px;
+    }
+
+    select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    #productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .producto {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      padding: 12px;
+      transition: transform 0.2s ease, box-shadow 0.3s;
+    }
+
+    .producto:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 12px var(--azul-electrico);
+    }
+
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #0b0e16;
+    }
+
+    .producto h3 { margin: 10px 0; color: var(--blanco); }
+    .producto p { color: var(--plateado); }
+
+    .producto button {
+      background: var(--azul-electrico);
+      border: none;
+      color: var(--negro);
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .producto button:hover {
+      background: var(--verde-neon);
+      color: var(--negro);
+    }
+
+    .carrito {
+      background: var(--panel);
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 30px;
+    }
+
+    .carrito h2 {
+      color: var(--azul-electrico);
+    }
+
+    #lista-carrito {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    #lista-carrito li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty button {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .qty button:hover {
+      background: var(--azul-electrico);
+      color: var(--negro);
+    }
+
+    .remove {
+      background: var(--rojo);
+      color: var(--blanco);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .totales p { margin: 6px 0; }
+    .totales .total { font-size: 1.2rem; color: var(--verde-neon); }
+
+    .acciones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .vaciar { background: var(--rojo); border: none; padding: 10px; border-radius: 8px; color: #fff; cursor: pointer; }
+    .finalizar { background: var(--azul-electrico); border: none; padding: 10px; border-radius: 8px; color: #000; cursor: pointer; }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--plateado);
+      border-top: 1px solid var(--acero);
+      padding-top: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GameXperience</h1>
+    <p>Potencia tu juego con tecnología gamer de élite</p>
+    <div class="filtros">
+      <label for="categoria">Filtrar por categoría:</label>
+      <select id="categoria">
+        <option value="todos">Todos</option>
+        <option value="Periféricos">Periféricos</option>
+        <option value="Sillas">Sillas</option>
+        <option value="Accesorios">Accesorios</option>
+        <option value="Componentes">Componentes</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section id="productos"></section>
+
+    <section class="carrito">
+      <h2>🛒 Carrito</h2>
+      <p><strong>Productos en carrito: <span id="cantidad-carrito">0</span></strong></p>
+      <ul id="lista-carrito"></ul>
+      <div class="totales">
+        <p>Subtotal: <strong id="subtotal-text">$0</strong></p>
+        <p>Descuento: <strong id="descuento-text">$0</strong></p>
+        <p>Impuestos: <strong id="impuestos-text">$0</strong></p>
+        <p class="total">Total: <strong id="total-text">$0</strong></p>
+      </div>
+      <div class="acciones">
+        <button id="btn-vaciar" class="vaciar">Vaciar</button>
+        <button id="btn-finalizar" class="finalizar">Finalizar compra</button>
+      </div>
+      <div id="paypal-button-container" style="margin-top:20px;display:none;"></div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 GameXperience. Todos los derechos reservados.
+  </footer>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+  <script>
+    const productos = [
+      { id: 1, nombre: "Teclado Mecánico RGB HyperStrike", precio: 120.99, categoria: "Periféricos", img: "https://m.media-amazon.com/images/I/71L9YZXwK3L._AC_SL1500_.jpg" },
+      { id: 2, nombre: "Mouse Gamer UltraSpeed 16000 DPI", precio: 89.99, categoria: "Periféricos", img: "https://m.media-amazon.com/images/I/61H8sRyxTPL._AC_SL1500_.jpg" },
+      { id: 3, nombre: "Silla Ergonómica NitroX Pro", precio: 299.99, categoria: "Sillas", img: "https://m.media-amazon.com/images/I/71t7o0r7YvL._AC_SL1500_.jpg" },
+      { id: 4, nombre: "Audífonos Inmersivos 7.1 SonicBoom", precio: 149.99, categoria: "Accesorios", img: "https://m.media-amazon.com/images/I/71A1aFWtKzL._AC_SL1500_.jpg" },
+      { id: 5, nombre: "Tarjeta Gráfica RTX 4070 Ultra", precio: 799.99, categoria: "Componentes", img: "https://m.media-amazon.com/images/I/81GkT2+4jML._AC_SL1500_.jpg" },
+      { id: 6, nombre: "Monitor Curvo 32'' 165Hz Quantum", precio: 429.99, categoria: "Componentes", img: "https://m.media-amazon.com/images/I/71AYnQmH3oL._AC_SL1500_.jpg" },
+    ];
+
+    let carrito = new Map();
+    const money = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'USD' });
+
+    const el = {
+      contProds: document.getElementById('productos'),
+      select: document.getElementById('categoria'),
+      lista: document.getElementById('lista-carrito'),
+      subtotal: document.getElementById('subtotal-text'),
+      descuento: document.getElementById('descuento-text'),
+      impuestos: document.getElementById('impuestos-text'),
+      total: document.getElementById('total-text'),
+      cantidad: document.getElementById('cantidad-carrito'),
+      btnVaciar: document.getElementById('btn-vaciar'),
+      btnFinal: document.getElementById('btn-finalizar'),
+      paypal: document.getElementById('paypal-button-container')
+    };
+
+    function renderProductos(lista) {
+      el.contProds.innerHTML = "";
+      lista.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'producto';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.nombre}">
+          <h3>${p.nombre}</h3>
+          <p>${money.format(p.precio)}</p>
+          <button data-add="${p.id}">Agregar</button>
+        `;
+        el.contProds.appendChild(card);
+      });
+    }
+
+    function filtrar() {
+      const cat = el.select.value;
+      const data = cat === 'todos' ? productos : productos.filter(p => p.categoria === cat);
+      renderProductos(data);
+    }
+
+    function persist() { localStorage.setItem('carrito', JSON.stringify(Array.from(carrito.entries()))); }
+    function load() {
+      const data = localStorage.getItem('carrito');
+      if (data) carrito = new Map(JSON.parse(data));
+    }
+
+    function totales() {
+      const subtotal = [...carrito.values()].reduce((a, i) => a + i.precio * i.cantidad, 0);
+      const impuestos = subtotal * 0.19;
+      const total = subtotal + impuestos;
+      const cantidad = [...carrito.values()].reduce((a, i) => a + i.cantidad, 0);
+      return { subtotal, impuestos, total, cantidad };
+    }
+
+    function pintarCarrito() {
+      el.lista.innerHTML = '';
+      carrito.forEach(it => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span>${it.nombre} — ${money.format(it.precio)} x ${it.cantidad}</span>
+          <div class="qty">
+            <button data-dec="${it.id}">−</button>
+            <button data-inc="${it.id}">+</button>
+            <button class="remove" data-del="${it.id}">❌</button>
+          </div>`;
+        el.lista.appendChild(li);
+      });
+      const { subtotal, impuestos, total, cantidad } = totales();
+      el.subtotal.textContent = money.format(subtotal);
+      el.impuestos.textContent = money.format(impuestos);
+      el.total.textContent = money.format(total);
+      el.cantidad.textContent = cantidad;
+      el.paypal.style.display = total > 0 ? 'block' : 'none';
+      renderPayPal(total);
+    }
+
+    function add(id) {
+      const p = productos.find(x => x.id === id);
+      const it = carrito.get(id);
+      if (it) it.cantidad++; else carrito.set(id, { ...p, cantidad: 1 });
+      persist(); pintarCarrito();
+    }
+
+    function dec(id) {
+      const it = carrito.get(id);
+      if (!it) return;
+      it.cantidad--;
+      if (it.cantidad <= 0) carrito.delete(id);
+      persist(); pintarCarrito();
+    }
+
+    function del(id) { carrito.delete(id); persist(); pintarCarrito(); }
+
+    function renderPayPal(total) {
+      el.paypal.innerHTML = "";
+      if (total <= 0) return;
+      paypal.Buttons({
+        createOrder: (data, actions) => actions.order.create({
+          purchase_units: [{ amount: { value: total.toFixed(2) } }]
+        }),
+        onApprove: (data, actions) => actions.order.capture().then(() => {
+          alert("¡Gracias por tu compra gamer!");
+          carrito.clear(); persist(); pintarCarrito();
+        })
+      }).render('#paypal-button-container');
+    }
+
+    document.addEventListener('click', e => {
+      if (e.target.dataset.add) add(+e.target.dataset.add);
+      if (e.target.dataset.inc) add(+e.target.dataset.inc);
+      if (e.target.dataset.dec) dec(+e.target.dataset.dec);
+      if (e.target.dataset.del) del(+e.target.dataset.del);
+    });
+
+    el.select.addEventListener('change', filtrar);
+    el.btnVaciar.addEventListener('click', () => { carrito.clear(); persist(); pintarCarrito(); });
+    el.btnFinal.addEventListener('click', () => alert('Compra finalizada (modo demo)'));
+
+    load();
+    renderProductos(productos);
+    pintarCarrito();
+  </script>
+</body>
+</html>
